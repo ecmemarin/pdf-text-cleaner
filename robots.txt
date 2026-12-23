@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pdf-text-cleaner.clean-tools.workers.dev/sitemap.xml
