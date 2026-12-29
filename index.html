@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free Text Cleaner &amp; Case Converter — Fix PDF Line Breaks Online</title>
-  <meta name="description" content="Instantly clean up messy text in your browser. Remove PDF line breaks, extra spaces, blank lines, duplicates, or convert text case. 100% private and free." />
+  <title>Free Text Cleaner, Case Converter &amp; Bulk Renamer — CleanTools4U</title>
+  <meta name="description" content="Instantly clean up messy text in your browser. Remove PDF line breaks, extra spaces, duplicates, convert case, bulk rename with prefix/suffix, or concatenate lines like Excel. 100% private and free." />
   <meta name="google-site-verification" content="HgYj0EaEM9cClHQp3l18W2xuaWxb4lJzgChSL1ylD3E" />
   <meta name="google-adsense-account" content="ca-pub-7581516400869415">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7581516400869415"
@@ -172,12 +172,12 @@
     }
     header.hero p {
       margin: 0 auto;
-      max-width: 620px;
+      max-width: 640px;
       color: var(--muted);
       font-size: 1rem;
     }
 
-    /* Ad Slot */
+    /* Ad Slot (hidden/commented in HTML until approved) */
     .ad-slot {
       background: var(--card-soft);
       border: 1px dashed var(--border);
@@ -277,7 +277,14 @@
 
     /* Tool Groups */
     .tool-section {
-      margin-top: 16px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .tool-section:first-of-type {
+      margin-top: 10px;
+      padding-top: 0;
+      border-top: none;
     }
     .group-label {
       font-size: 0.74rem;
@@ -285,13 +292,47 @@
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--subtle);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
     .btn-grid {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
+    .inline-panel {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .inline-panel:last-child { margin-bottom: 0; }
+    .text-input, .select-input {
+      background: var(--card-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 0.86rem;
+      font-family: inherit;
+      min-width: 140px;
+      flex: 1 1 150px;
+    }
+    .text-input:focus, .select-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.83rem;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
     button.tool-btn {
       background: var(--btn-bg);
       color: var(--text);
@@ -302,6 +343,7 @@
       font-weight: 500;
       cursor: pointer;
       transition: all 0.15s ease;
+      white-space: nowrap;
     }
     button.tool-btn:hover {
       background: var(--btn-hover);
@@ -469,12 +511,12 @@
   <div class="container">
     <header class="hero">
       <div class="badge">100% Client-Side &bull; Private &amp; Instant</div>
-      <h1>Free <span>Text Cleaner</span> &amp; Case Converter</h1>
-      <p>Fix messy PDF line breaks, strip extra spaces, deduplicate lists, or convert text case in one click—nothing ever leaves your browser.</p>
+      <h1>Free <span>Text Cleaner</span> &amp; Bulk Renamer</h1>
+      <p>Fix messy PDF line breaks, convert case, bulk rename with prefix/suffix, or concatenate lists like Excel—nothing ever leaves your browser.</p>
     </header>
 
-    <!-- Replace this div with your Google AdSense top banner snippet once approved -->
-    <!--<div class="ad-slot">Advertisement</div>-->
+    <!-- Uncomment and paste your Google AdSense Display ad snippet once approved -->
+    <!-- <div class="ad-slot">Advertisement</div> -->
 
     <main class="card">
       <div class="editor-header">
@@ -515,6 +557,40 @@
         </div>
       </div>
 
+      <div class="tool-section">
+        <div class="group-label">Bulk Renamer (Find, Replace &amp; Prefix / Suffix)</div>
+        <div class="inline-panel">
+          <input type="text" id="findText" class="text-input" placeholder="Find text..." />
+          <input type="text" id="replaceText" class="text-input" placeholder="Replace with..." />
+          <label class="check-label"><input type="checkbox" id="matchCase" /> Match case</label>
+          <button class="tool-btn" onclick="applyFindReplace()">Replace All</button>
+        </div>
+        <div class="inline-panel">
+          <input type="text" id="prefixText" class="text-input" placeholder="Prefix (e.g. IMG_)" />
+          <input type="text" id="suffixText" class="text-input" placeholder="Suffix (e.g. .jpg)" />
+          <button class="tool-btn" onclick="applyPrefixSuffix()">Add Prefix / Suffix</button>
+          <button class="tool-btn" onclick="transform(numberLines, 'Lines numbered')">Number Lines (1. 2. 3.)</button>
+        </div>
+      </div>
+
+      <div class="tool-section">
+        <div class="group-label">Excel-Style Concatenate (Join / Split Lines)</div>
+        <div class="inline-panel">
+          <select id="delimSelect" class="select-input" onchange="onDelimChange()">
+            <option value=", ">Comma + Space (, )</option>
+            <option value=",">Comma (,)</option>
+            <option value="; ">Semicolon + Space (; )</option>
+            <option value=" ">Space ( )</option>
+            <option value=" | ">Pipe ( | )</option>
+            <option value="custom">Custom separator...</option>
+          </select>
+          <input type="text" id="customDelim" class="text-input" placeholder="Custom separator" style="display: none;" />
+          <input type="text" id="wrapText" class="text-input" placeholder="Wrap each item (e.g. ' or &quot;)" />
+          <button class="tool-btn" onclick="applyConcatenate()">Join Lines</button>
+          <button class="tool-btn" onclick="applySplit()">Split to Lines</button>
+        </div>
+      </div>
+
       <div class="actions-row">
         <div class="btn-grid">
           <button class="primary" onclick="copyText()">Copy Result</button>
@@ -530,26 +606,25 @@
         <p>Automatically joins hard-wrapped lines from PDF columns while keeping your real paragraph breaks intact.</p>
       </div>
       <div class="feature-card">
-        <h3>Total Privacy</h3>
-        <p>Every transformation runs locally in JavaScript inside your browser. Zero server uploads, zero tracking.</p>
+        <h3>Bulk Renamer &amp; Prefix/Suffix</h3>
+        <p>Find and replace text across every line, add prefixes/suffixes, or number lists in seconds.</p>
       </div>
       <div class="feature-card">
-        <h3>Multi-Step Undo</h3>
-        <p>Chain multiple cleanup actions together freely—hit Undo anytime to step back through up to 20 changes.</p>
+        <h3>Excel-Style Concatenate</h3>
+        <p>Join lines into comma-separated or SQL-ready quoted lists with one click—or split them back out.</p>
       </div>
     </section>
 
-    <!-- Replace this div with your Google AdSense bottom banner snippet once approved -->
-    <!--<div class="ad-slot">Advertisement</div>-->
+    <!-- Uncomment and paste your Google AdSense Display ad snippet once approved -->
+    <!-- <div class="ad-slot">Advertisement</div> -->
 
     <section class="seo-content" id="how-it-works">
-      <h2>How to Clean Up Messy Text</h2>
-      <p>Paste any text copied from a PDF, email, document, or website into the workspace above and click any cleanup button to format it immediately:</p>
+      <h2>How to Clean Up &amp; Transform Messy Text</h2>
+      <p>Paste any text copied from a PDF, Excel sheet, email, document, or website into the workspace above and apply any transformation immediately:</p>
       <ul>
         <li><strong>Remove Line Breaks (PDF):</strong> Joins broken sentences from PDF columns while preserving paragraph spacing.</li>
-        <li><strong>Remove Extra Spaces:</strong> Collapses multiple spaces and tabs into a single clean space.</li>
-        <li><strong>Remove Blank Lines &amp; Trim:</strong> Quickly cleans up pasted code, notes, or spreadsheet columns.</li>
-        <li><strong>Remove Duplicate Lines &amp; Sort:</strong> Deduplicates lists and orders them alphabetically (A–Z).</li>
+        <li><strong>Bulk Renamer:</strong> Use <em>Find &amp; Replace</em> for quick substitutions, <em>Add Prefix / Suffix</em> to wrap every line (for example, turning <code>report</code> into <code>2026_report.pdf</code>), or <em>Number Lines</em> to create numbered lists.</li>
+        <li><strong>Excel-Style Concatenate:</strong> Combine multiple rows into a single line separated by commas, semicolons, pipes, or any custom delimiter—with optional quotes around each item for SQL <code>IN (...)</code> queries.</li>
       </ul>
     </section>
 
@@ -564,8 +639,12 @@
         <p>PDF files position text visually line by line instead of using flowing paragraphs. Clicking <strong>Remove Line Breaks (PDF)</strong> rejoins those broken lines while keeping double line breaks between paragraphs.</p>
       </details>
       <details>
+        <summary>How do I make a comma-separated list like Excel's TEXTJOIN?</summary>
+        <p>Paste one item per line into the workspace, pick <strong>Comma + Space (, )</strong> (and optionally type <code>'</code> in the <em>Wrap each item</em> box), then click <strong>Join Lines</strong>.</p>
+      </details>
+      <details>
         <summary>Can I combine multiple tools on the same text?</summary>
-        <p>Yes. For example, click <em>Remove Line Breaks (PDF)</em>, then <em>Remove Extra Spaces</em>, then <em>Sentence case</em>. Use the <strong>Undo</strong> button if you want to revert any step.</p>
+        <p>Yes. Every action adds to your 20-step Undo history, so you can safely chain cleanup, renaming, case conversion, and concatenation steps together.</p>
       </details>
     </section>
 
@@ -653,24 +732,77 @@
       return text.toLowerCase().replace(/(^\s*\w|[.!?]\s+\w)/g, c => c.toUpperCase());
     }
 
+    function numberLines(text) {
+      return text.split(/\r?\n/).map((line, i) => line.trim() ? `${i + 1}. ${line}` : line).join("\n");
+    }
+
+    function applyFindReplace() {
+      const find = document.getElementById("findText").value;
+      const replace = document.getElementById("replaceText").value;
+      const matchCase = document.getElementById("matchCase").checked;
+      if (!find) {
+        showToast("Enter text to find");
+        return;
+      }
+      const escaped = find.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const regex = new RegExp(escaped, matchCase ? "g" : "gi");
+      transform(text => text.replace(regex, replace), "Replaced all matches");
+    }
+
+    function applyPrefixSuffix() {
+      const prefix = document.getElementById("prefixText").value;
+      const suffix = document.getElementById("suffixText").value;
+      if (!prefix && !suffix) {
+        showToast("Enter a prefix or suffix");
+        return;
+      }
+      transform(
+        text => text.split(/\r?\n/).map(line => line.trim() ? `${prefix}${line}${suffix}` : line).join("\n"),
+        "Prefix / suffix applied"
+      );
+    }
+
+    function onDelimChange() {
+      const sel = document.getElementById("delimSelect").value;
+      document.getElementById("customDelim").style.display = sel === "custom" ? "block" : "none";
+    }
+
+    function getDelimiter() {
+      const sel = document.getElementById("delimSelect").value;
+      return sel === "custom" ? document.getElementById("customDelim").value : sel;
+    }
+
+    function applyConcatenate() {
+      const delim = getDelimiter();
+      const wrap = document.getElementById("wrapText").value;
+      transform(
+        text => text.split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(l => `${wrap}${l}${wrap}`).join(delim),
+        "Lines joined"
+      );
+    }
+
+    function applySplit() {
+      const delim = getDelimiter();
+      if (!delim) {
+        showToast("Enter a separator to split by");
+        return;
+      }
+      transform(
+        text => text.split(delim).map(l => l.trim()).join("\n"),
+        "Split into lines"
+      );
+    }
+
     function loadSample() {
       history.push(input.value);
       input.value =
-`This   is a messy
-paragraph copied directly
-from a PDF   document.
-
-It has   extra spaces,
-broken lines, and even
-broken lines, and even
-
-DUPLICATE ITEMS BELOW:
-apple
-banana
-apple
-cherry`;
+`item_01
+item_02
+item_03
+item_02
+item_04`;
       updateStats();
-      showToast("Sample text loaded");
+      showToast("Sample list loaded");
     }
 
     function undo() {
